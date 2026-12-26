@@ -1,0 +1,14 @@
+# Tested with Python 3.13 (3.12 also works)
+streamlit==1.68.0
+pandas==3.1.2
+numpy==2.5.5
+openpyxl==3.1.5
+xlrd==2.0.2
+python-dotenv==1.2.4
+plotly==7.2.0
+pydantic==2.14.4
+openai==3.74.1
+rapidfuzz==4.0.1
+jsonschema==4.26.0
+referencing==0.37.0
+requests==2.34.2

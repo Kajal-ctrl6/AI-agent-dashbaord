@@ -1,0 +1,23 @@
+[theme]
+base = "dark"
+primaryColor = "#00D995"
+backgroundColor = "#050807"
+secondaryBackgroundColor = "#101C17"
+textColor = "#F4F7F5"
+borderColor = "#1E3329"
+font = "'Segoe UI', Inter, system-ui, sans-serif"
+baseRadius = "10px"
+
+[theme.sidebar]
+backgroundColor = "#08100D"
+
+[server]
+maxUploadSize = 100
+address = "localhost"
+showEmailPrompt = false
+
+[client]
+toolbarMode = "minimal"
+
+[browser]
+gatherUsageStats = false
