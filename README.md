@@ -1,157 +1,362 @@
-# BI Agent: AI Dashboard Builder
+# BI Agent: AI-Powered Dashboard Builder
 
-Upload an Excel or CSV file, describe the dashboard you want in plain English, check a live preview, and get a **real Power BI project** that opens in Power BI Desktop and can be edited like any other report.
+**Turn your Excel and CSV data into professional Power BI dashboards with the help of AI.**
+
+BI Agent is an AI-powered application that helps users create interactive dashboards from Excel and CSV files. Users can upload their data, describe the dashboard they need in simple English, view a live preview, and generate a **real, editable Power BI project (.pbip)** that can be opened in Power BI Desktop.
 
 ![Preview screen](docs/preview.png)
 
-## What it does
+---
 
-| Step | What happens |
-|---|---|
-| 1. Upload | Reads .xlsx, .xls and .csv, one or several sheets. Detects types, blanks, duplicates and quality problems. You can rename columns and correct types. The original file is never changed. |
-| 2. Describe | Press **Generate Dashboard Automatically**, or write your own description. |
-| 3. Check the plan | Edit KPIs, DAX, charts, slicers, filters, layout and colours before anything is generated. |
-| 4. Preview and refine | Try the slicers. Change things by typing, such as "show only the top 5 products". |
-| 5. Export | Writes a Power BI project (.pbip) with data model, DAX measures, calendar table, visuals, slicers, filters and theme. |
+## <u>What Does BI Agent Do?</u>
 
-It also exports the prepared data (Excel), the DAX measures, the specification (JSON), a data quality report and an analysis summary.
+BI Agent makes dashboard creation easier by automating data preparation, analysis, visualisation, and Power BI project generation.
 
-## Start it on Windows
+| Step | Feature | Description |
+|---|---|---|
+| 1 | Upload Data | Upload Excel or CSV files with one or multiple sheets. The application identifies data types, missing values, duplicates, and other data-quality issues. |
+| 2 | Describe Dashboard | Generate a dashboard automatically or enter your requirements in simple English. |
+| 3 | Review the Plan | Edit KPIs, DAX measures, charts, slicers, filters, layouts, and colours before generating the dashboard. |
+| 4 | Preview and Edit | View the dashboard, test slicers, and make changes using simple text instructions. |
+| 5 | Export to Power BI | Generate an editable Power BI project containing the data model, DAX measures, calendar table, visuals, filters, and theme. |
 
-You need Python 3.12 or newer and, to open the result, Power BI Desktop (free, from the Microsoft Store).
+The application also provides additional exports, including prepared Excel data, DAX measures, JSON specifications, data-quality reports, and analysis summaries.
 
-1. Extract the ZIP file. Right-click it and choose **Extract All**.
-2. Open the folder and double-click **Start BI Agent.bat**.
-3. The first start installs what the app needs. This takes a few minutes and needs internet.
-4. The app opens in your browser. Keep the black window open while you use it.
+---
 
-If Windows shows a blue "Windows protected your PC" box, choose **More info > Run anyway**.
+## <u>How to Install and Run on Windows</u>
 
-<details><summary>Start it by hand (Windows, macOS, Linux)</summary>
+### System Requirements
 
-```
+- Python 3.12 or newer.
+- Power BI Desktop (free, available from the Microsoft Store).
+- Internet connection for the initial installation.
+
+### Installation Steps
+
+1. Download the project ZIP file and extract it.
+2. Open the extracted project folder.
+3. Double-click **Start BI Agent.bat**.
+4. The application will automatically install the required packages. This may take a few minutes.
+5. Once installation is complete, the application will open in your web browser.
+
+**Important:** Keep the black command window open while using the application.
+
+If Windows displays a security warning saying "Windows protected your PC", select **More info → Run anyway**.
+
+### Manual Installation (Windows, macOS, and Linux)
+
+If you prefer to start the application manually, open your terminal and run:
+
+```bash
 python -m venv .venv
-.venv\Scripts\activate          (macOS and Linux: source .venv/bin/activate)
+```
+
+Activate the virtual environment:
+
+```bash
+# Windows
+.venv\Scripts\activate
+
+# macOS / Linux
+source .venv/bin/activate
+```
+
+Install the required packages:
+
+```bash
 pip install -r requirements.txt
+```
+
+Start the application:
+
+```bash
 streamlit run app.py
 ```
-</details>
 
-## First dashboard in two minutes
+---
 
-1. Open **New Dashboard** and press **Sales orders** to load the example file, then **Continue**.
-2. Press **Sales example** to fill in this description, then **Create the plan**:
+## <u>Create Your First Dashboard in Two Minutes</u>
 
-   > Build me a professional sales dashboard with total revenue, profit margin, monthly sales trend, regional performance, top 10 products, and slicers for year, region and category. Use a black and emerald green theme.
+Follow these simple steps to create your first dashboard.
 
-3. Press **Preview dashboard**, try the slicers, then **Export to Power BI** and **Generate Power BI project**.
-4. Press **Open in Power BI Desktop**.
-5. In Power BI, click **Refresh now** in the yellow bar. The visuals fill in.
-6. To keep one single file, use **File > Save as** and choose Power BI file (*.pbix).
+**Step 1: Open the Application**
 
-## Writing good descriptions
+Select **New Dashboard** and choose the sample **Sales Orders** file. Click Continue.
 
-Lists work best, above all without an OpenAI key:
+**Step 2: Select the Sales Example**
 
-```
-Create a sales performance dashboard with a dark green theme.
+Click **Sales Example** to load the sample dashboard description.
+
+Example prompt:
+
+> Create a professional sales dashboard showing total revenue, profit margin, monthly sales trends, regional performance, and the top 10 products. Add slicers for year, region, and category. Use a black and emerald green theme.
+
+Click **Create the Plan**.
+
+**Step 3: Review the Dashboard Plan**
+
+Check the suggested KPIs, charts, calculations, filters, and layout. Make changes if required.
+
+**Step 4: Preview Your Dashboard**
+
+Click **Preview Dashboard** and test the available slicers. You can also change the dashboard using text instructions.
+
+**Step 5: Export to Power BI**
+
+Select **Export to Power BI** and then **Generate Power BI Project**.
+
+**Step 6: Open in Power BI Desktop**
+
+Click **Open in Power BI Desktop**. When the project opens, click **Refresh Now** in the yellow notification bar to load the visuals.
+
+To save the report as a single file, select **File → Save As** and choose the Power BI file format (.pbix).
+
+---
+
+## <u>How to Write Effective Dashboard Descriptions</u>
+
+For the best results, especially when you are not using an OpenAI API key, write your requirements as clear lists.
+
+### Example Dashboard Description
+
+```yaml
+Create a sales performance dashboard
+with a professional dark green theme.
 
 KPIs:
 - Total Sales
 - Profit Margin
-- Sales growth year over year
+- Year-over-Year Sales Growth
 
 Charts:
 - Monthly sales trend as a line chart
 - Sales by category as a donut chart
 - Top 10 products by profit
 
-Slicers: Year, Region
-Only show North and South.
+Slicers:
+- Year
+- Region
+
+Filters:
+- Show only North and South regions.
 ```
 
-If something cannot be done with your data, the app says why and names columns you could use. If a word fits two columns, it asks. It never swaps in another column without telling you.
+The application checks whether your uploaded data contains the columns required for the dashboard.
 
-Changes you can type in step 4: *change the donut chart to a bar chart, move slicers to the left, add a year over year growth KPI, change the theme to dark blue, show only the top 5 products, add a monthly profit trend, remove the pie chart, make the KPI cards compact, add a customer segmentation chart, only show 2024, rename Total Sales to Revenue.*
+If a requested calculation or chart cannot be created, it explains the reason and identifies the columns that may be needed. If a description matches multiple columns, the application asks for clarification instead of making an incorrect selection.
 
-## Optional: OpenAI
+### Examples of Dashboard Changes
 
-The app works fully without a key. With one it understands longer, free-form texts better.
+You can improve your dashboard by typing instructions such as:
 
-1. Copy **.env.example** and name the copy **.env**.
-2. Open it in Notepad and put your key after `OPENAI_API_KEY=`.
-3. Close the black window and start the app again. **Settings** has a button to test the connection.
+- Change the donut chart to a bar chart.
+- Move the slicers to the left side.
+- Add a Year-over-Year Growth KPI.
+- Change the theme to dark blue.
+- Show only the top 5 products.
+- Add a monthly profit trend.
+- Remove the pie chart.
+- Make the KPI cards smaller.
+- Add a customer segmentation chart.
+- Show only data from 2024.
+- Rename Total Sales to Revenue.
 
-Only column names, types and statistics are sent. Rows are never sent, and columns that look personal (names, e-mail, phone) go without example values. OpenAI answers must fit a fixed structure and pass the same checks as your own edits. AI output is never run as code.
+---
 
-## Optional: publish to the Power BI service
+## <u>Optional: OpenAI Integration</u>
 
-You do not need this, or a Power BI Pro licence, to use reports on your PC. The easiest way to publish is **Home > Publish** in Power BI Desktop.
+BI Agent works without an OpenAI API key. However, connecting an API key helps the application understand longer and more detailed dashboard descriptions.
 
-To publish from the app, put a Fabric access token in `POWERBI_ACCESS_TOKEN` (for example from `az account get-access-token --resource https://api.fabric.microsoft.com`). The app lists only workspaces in which your account may create content and asks for confirmation. After publishing, open the semantic model in the workspace and refresh it once.
+### How to Connect OpenAI
 
-## How it works
+1. Copy the `.env.example` file.
+2. Rename the copied file to `.env`.
+3. Open it using Notepad.
+4. Add your API key after `OPENAI_API_KEY=`.
 
+Example:
+
+```env
+OPENAI_API_KEY=your_api_key_here
 ```
-file -> data profile -> draft (AI or rules) -> validation -> DashboardSpec -> preview (Plotly)
-                                                                 |
-                                   edits and chat change it -----+-----> Power BI project (PBIP)
+
+5. Close the application and restart it.
+6. Open **Settings** and use the connection test button.
+
+### Data Privacy
+
+The application is designed to protect your uploaded data.
+
+- Only column names, data types, and statistics are sent to OpenAI.
+- Actual data rows are never sent.
+- Columns that may contain personal information, such as names, email addresses, and phone numbers, are not sent with example values.
+- AI-generated suggestions must follow a fixed structure and pass validation checks.
+- AI-generated output is never executed as code.
+
+---
+
+## <u>Optional: Publish to Power BI Service</u>
+
+Publishing your dashboard to Power BI Service is optional. You do not need a Power BI Pro licence to create and use reports locally in Power BI Desktop.
+
+The easiest way to publish a report is:
+
+**Power BI Desktop → Home → Publish**
+
+You can also publish directly through the application using a Microsoft Fabric access token.
+
+For example, you can obtain a token using:
+
+```bash
+az account get-access-token --resource https://api.fabric.microsoft.com
 ```
 
-| Folder | Content |
+Add the token to your `.env` file:
+
+```env
+POWERBI_ACCESS_TOKEN=your_access_token_here
+```
+
+The application displays only workspaces where your account has permission to create content and asks for confirmation before publishing.
+
+After publishing, open the semantic model in your workspace and refresh it once.
+
+---
+
+## <u>How Does It Work?</u>
+
+BI Agent follows a step-by-step process to convert raw data into an interactive Power BI project.
+
+### Application Workflow
+
+```text
+Excel / CSV File
+       |
+       ▼
+   Data Profiling
+       |
+       ▼
+ Dashboard Draft
+   (AI or Rules)
+       |
+       ▼
+    Validation
+       |
+       ▼
+ Dashboard Specification
+       |
+       ▼
+ Interactive Preview
+       |
+       ▼
+ User Changes and Refinements
+       |
+       ▼
+ Power BI Project Generation
+       |
+       ▼
+     PBIP Export
+```
+
+Users can modify their dashboard during the preview stage. These changes update the dashboard specification before the final Power BI project is generated.
+
+The application uses structured Pydantic models to pass information between its agents instead of relying on unstructured text.
+
+The preview calculates KPIs in Python using the same definitions as the DAX measures. Generated Power BI files are also checked against Microsoft's published schemas, and every field used by a visual must exist in the data model.
+
+### Project Folder Structure
+
+| Folder | Description |
 |---|---|
-| `agents/` | Profiling, analysis, prompt reading, KPIs and DAX, chart choice, design, refinement, validation |
-| `dashboard/` | The specification, the layout and the preview |
-| `powerbi/` | Data model (TMDL), report (PBIR), theme, DAX, checks, optional publishing |
-| `ui/` and `app.py` | The screens |
-| `utils/` | Reading files, preparing data, OpenAI, history, reports |
-| `data/` | Example files, your projects and exports |
-| `tests/` | Run with `pip install -r requirements-dev.txt` and `pytest` |
+| `agents/` | Handles data profiling, analysis, KPI generation, DAX, chart selection, design, and validation. |
+| `dashboard/` | Contains dashboard specifications, layouts, and previews. |
+| `powerbi/` | Contains Power BI data models, reports, themes, DAX, validation, and publishing features. |
+| `ui/` and `app.py` | Manage the application screens and main application. |
+| `utils/` | Handles file reading, data preparation, OpenAI integration, history, and reports. |
+| `data/` | Stores sample files, user projects, and exported files. |
+| `tests/` | Contains automated tests for the application. |
 
-The agents pass each other Pydantic models, never free text. The preview calculates each KPI in Python with the same definition the DAX uses, and both use the same layout. Generated files are checked against Microsoft's published schemas, and every field used by a visual must exist in the model.
+### Project Testing
 
-Your uploads are copied to `data/projects`, so that old projects can be reopened. **Dashboard History** can delete them. Nothing leaves your computer unless you add a key or token.
+To install development requirements and run the tests:
 
-## Tools and technologies
+```bash
+pip install -r requirements-dev.txt
+pytest
+```
 
-| Area | Used | What for |
+Your uploaded files are copied into `data/projects`, allowing you to reopen previous projects. You can also delete stored projects through **Dashboard History**.
+
+Your data stays on your computer unless you configure an external API key or publishing token.
+
+---
+
+## <u>Tools and Technologies Used</u>
+
+The application uses the following technologies:
+
+| Area | Technology | Purpose |
 |---|---|---|
-| Language | Python 3.13 (3.12 also works) | The whole app |
-| User interface | Streamlit, custom CSS | The five-step wizard, projects, history and settings |
-| Data | pandas, NumPy | Reading, profiling and preparing data, calculating the preview |
-| Excel files | openpyxl, xlrd | Reading .xlsx and .xls, writing the Excel exports |
-| Charts | Plotly | The interactive dashboard preview |
-| Understanding text | Built-in rules, RapidFuzz | Reading descriptions and matching words to column names, without internet |
-| AI (optional) | OpenAI API with structured outputs | Understanding longer, free-form descriptions; needs your own key |
-| Validation | Pydantic, jsonschema, referencing | Checking every plan and every generated report file |
-| Power BI | Power BI Desktop, PBIP, PBIR, TMDL | The project, report and data model formats the app writes |
-| Power BI languages | DAX, Power Query M | Measures, data loading and the calendar table |
-| Publishing (optional) | Microsoft Fabric REST API, Requests | Sending a report to a Power BI workspace |
-| Settings | python-dotenv | Reading keys and options from `.env` |
-| Testing | pytest, Streamlit AppTest | Automated tests of the logic, the exports and the screens |
+| Programming Language | Python 3.13 (Python 3.12 also supported) | Main application development. |
+| User Interface | Streamlit, Custom CSS | Creates the application screens and dashboard workflow. |
+| Data Processing | Pandas, NumPy | Reads, analyses, and prepares datasets. |
+| Excel Processing | OpenPyXL, xlrd | Reads and writes Excel files. |
+| Data Visualisation | Plotly | Creates interactive dashboard charts and previews. |
+| Text Processing | Built-in Rules, RapidFuzz | Understands descriptions and matches terms with column names. |
+| AI Integration | OpenAI API | Understands detailed dashboard requirements. |
+| Data Validation | Pydantic, jsonschema, referencing | Checks dashboard plans and generated files. |
+| Power BI | PBIP, PBIR, TMDL | Generates Power BI projects, reports, and data models. |
+| Power BI Languages | DAX, Power Query M | Creates calculations, data loading, and calendar tables. |
+| Publishing | Microsoft Fabric REST API, Requests | Supports optional Power BI publishing. |
+| Configuration | python-dotenv | Manages API keys and application settings. |
+| Testing | pytest, Streamlit AppTest | Tests application features and generated reports. |
 
-The exact package versions are in `requirements.txt` and `requirements-dev.txt`.
+The exact package versions are available in `requirements.txt` and `requirements-dev.txt`.
 
-## Known limitations
+---
 
-- Power BI Desktop is the final judge. The app checks the files, but only Power BI can confirm that a report works.
-- One report page per project. One table plus a calendar table; several sheets are combined into one table.
-- No maps, treemaps, waterfalls, histograms or weekly steps yet. The app offers the closest chart and says so.
-- KPIs with hand-written DAX show "–" in the preview. Power BI calculates them.
-- The DAX check knows common functions. It may refuse unusual but valid DAX; add that in Power BI Desktop.
-- Data up to about 4 MB compressed is stored inside the report, so refreshing does not pick up changes in your Excel file. Choose **Linked CSV file** in step 5 to read from disk, or export again.
-- Reports with more than about 20 visuals can be slow on PCs with little memory. Close other programs first.
-- Power BI and the preview draw fonts and spacing slightly differently.
-- The OpenAI connection and publishing were tested with simulated answers, not with a real account.
+## <u>Known Limitations</u>
 
-## If something goes wrong
+Although BI Agent supports many dashboard features, some limitations currently exist:
 
-| Problem | What to do |
+- Power BI Desktop is required to confirm that the generated report works correctly.
+- Each project supports only one report page.
+- The data model contains one main table and one calendar table.
+- Multiple Excel sheets are combined into one table.
+- Maps, treemaps, waterfalls, histograms, and weekly-step charts are not currently supported. The application suggests the closest available chart.
+- KPIs using manually written DAX display a dash (–) in the preview. Power BI calculates these values.
+- The DAX validator supports common functions but may reject some unusual yet valid DAX expressions.
+- Data up to approximately 4 MB when compressed is stored inside the report. Refreshing the report will not automatically read later changes in the original Excel file.
+- To read updated data from disk, select **Linked CSV File** in Step 5 or export the project again.
+- Reports containing more than approximately 20 visuals may run slowly on computers with limited memory.
+- Minor differences in fonts and spacing may appear between the application preview and Power BI Desktop.
+- OpenAI integration and publishing were tested using simulated responses rather than a real account.
+
+---
+
+## <u>Troubleshooting</u>
+
+| Problem | Solution |
 |---|---|
-| "Python was not found" | Install Python from python.org and tick **Add python.exe to PATH**. |
-| Power BI says a path is too long | Export to a short folder such as `C:\PBI` (step 5, **Save in folder**). |
-| Visuals are empty | Click **Refresh now**, or **Home > Refresh**. |
-| Power BI cannot open the project | Update Power BI Desktop. The project format needs a recent version. |
-| Numbers were read as text or dates look wrong | Step 1, **Columns and types** and **Reading options**. |
+| Python was not found. | Install Python from python.org and select **Add python.exe to PATH** during installation. |
+| Power BI reports that the file path is too long. | Export the project to a shorter folder, such as `C:\PBI`. |
+| Dashboard visuals are empty. | Click **Refresh Now** or select **Home → Refresh** in Power BI. |
+| Power BI cannot open the project. | Update Power BI Desktop to a recent version. |
+| Numbers appear as text or dates are incorrect. | Check **Columns and Types** and **Reading Options** in Step 1. |
 
-The bundled schemas and base theme in `powerbi/` come from Microsoft's public repositories (MIT licence).
+The schemas and base theme included in the `powerbi/` folder are taken from Microsoft's public repositories and are available under the MIT licence.
+
+---
+
+## <u>Conclusion</u>
+
+BI Agent makes dashboard creation simple, faster, and more accessible. It combines data processing, AI-based understanding, interactive visualisation, and Power BI project generation in one application.
+
+Users do not need advanced programming or DAX knowledge to get started. They simply upload their data, describe the dashboard they want, review the preview, and export an editable Power BI project.
+
+**Upload your data. Describe your dashboard. Preview your insights. Export to Power BI.**
+
+---
+
+**Built with Python, Streamlit, Plotly, and Power BI technologies.**
