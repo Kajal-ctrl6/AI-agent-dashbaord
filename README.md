@@ -112,6 +112,26 @@ The agents pass each other Pydantic models, never free text. The preview calcula
 
 Your uploads are copied to `data/projects`, so that old projects can be reopened. **Dashboard History** can delete them. Nothing leaves your computer unless you add a key or token.
 
+## Tools and technologies
+
+| Area | Used | What for |
+|---|---|---|
+| Language | Python 3.13 (3.12 also works) | The whole app |
+| User interface | Streamlit, custom CSS | The five-step wizard, projects, history and settings |
+| Data | pandas, NumPy | Reading, profiling and preparing data, calculating the preview |
+| Excel files | openpyxl, xlrd | Reading .xlsx and .xls, writing the Excel exports |
+| Charts | Plotly | The interactive dashboard preview |
+| Understanding text | Built-in rules, RapidFuzz | Reading descriptions and matching words to column names, without internet |
+| AI (optional) | OpenAI API with structured outputs | Understanding longer, free-form descriptions; needs your own key |
+| Validation | Pydantic, jsonschema, referencing | Checking every plan and every generated report file |
+| Power BI | Power BI Desktop, PBIP, PBIR, TMDL | The project, report and data model formats the app writes |
+| Power BI languages | DAX, Power Query M | Measures, data loading and the calendar table |
+| Publishing (optional) | Microsoft Fabric REST API, Requests | Sending a report to a Power BI workspace |
+| Settings | python-dotenv | Reading keys and options from `.env` |
+| Testing | pytest, Streamlit AppTest | Automated tests of the logic, the exports and the screens |
+
+The exact package versions are in `requirements.txt` and `requirements-dev.txt`.
+
 ## Known limitations
 
 - Power BI Desktop is the final judge. The app checks the files, but only Power BI can confirm that a report works.
